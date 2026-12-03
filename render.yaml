@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: shopping-list-mvp
+    runtime: node
+    plan: free
+    region: frankfurt
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --omit=dev && npm test
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: shopping-list-training
+          property: connectionString
+      - key: ACCESS_USER
+        value: reviewer
+      - key: ACCESS_PASSWORD
+        generateValue: true
+databases:
+  - name: shopping-list-training
+    databaseName: shopping_list
+    plan: free
+    region: frankfurt
+    ipAllowList: []
